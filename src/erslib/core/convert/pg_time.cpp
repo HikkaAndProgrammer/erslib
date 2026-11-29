@@ -121,7 +121,7 @@ std::string ers::impl::timestamp_to_iso8601(timestamp_t what) {
     return std::string(buffer, last);
 }
 
-ers::Result<ers::timestamp_t> ers::impl::timestamp_from_iso8601(std::string_view text) {
+ers::Result<ers::timestamp_t> ers::impl::timestamp_from_iso8601(std::string_view text, bool require_offset) {
     if (text == "infinity")
         return timestamp_t::max();
 
@@ -174,7 +174,7 @@ ers::Result<ers::timestamp_t> ers::impl::timestamp_from_iso8601(std::string_view
         sign = +1;
     else if (read_char(s, '-'))
         sign = -1;
-    else if (!read_char(s, 'Z'))
+    else if (!read_char(s, 'Z') && require_offset)
         return make_error(EConvertError::MalformedTimestamp, "'{}': missing UTC offset", text);
 
 

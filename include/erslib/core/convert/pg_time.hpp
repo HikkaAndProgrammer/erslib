@@ -29,7 +29,7 @@ namespace ers::impl {
 
 
     ERSLIB_EXPORT std::string timestamp_to_iso8601(timestamp_t what);
-    ERSLIB_EXPORT Result<timestamp_t> timestamp_from_iso8601(std::string_view text);
+    ERSLIB_EXPORT Result<timestamp_t> timestamp_from_iso8601(std::string_view text, bool require_offset = true);
 
     ERSLIB_EXPORT std::string date_to_iso8601(date_t what);
     ERSLIB_EXPORT Result<date_t> date_from_iso8601(std::string_view text);

@@ -16,6 +16,11 @@
 #define __cpp_lib_ranges_concat 202403L
 #endif
 
+#if !defined(__cpp_generic_lambdas) || __cpp_generic_lambdas < 201707L
+#undef __cpp_generic_lambdas
+#define __cpp_generic_lambdas 201707L
+#endif
+
 
 #if !defined(__linux__)
 #define __linux__ 1
