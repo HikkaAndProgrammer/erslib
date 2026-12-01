@@ -24,15 +24,15 @@ struct flux::impl::sql_type<ers::date_t> {
 template<>
 struct flux::impl::sql_value<ers::date_t> {
     static std::string to_text(const ers::date_t& what) {
-        return ers::date_to_iso8601(what);
+        return ers::to_iso8601(what);
     }
 
     static void bind(pqxx::params& out, ers::date_t what) {
-        out.append(ers::date_to_iso8601(what));
+        out.append(ers::to_iso8601(what));
     }
 
     static ers::date_t read(const auto& field) {
-        return ers::date_from_iso8601(field.template as<std::string_view>())
+        return ers::try_date(field.template as<std::string_view>())
             .template or_throw<ers::parse_error>();
     }
 };

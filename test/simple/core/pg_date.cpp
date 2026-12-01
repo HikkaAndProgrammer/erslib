@@ -17,13 +17,13 @@ using namespace std::chrono_literals;
 
 namespace {
     ers::date_t parsed(std::string_view what) {
-        auto r = ers::date_from_iso8601(what);
+        auto r = ers::try_date(what);
         REQUIRE(r.has_value());
         return *r;
     }
 
     bool refused(std::string_view what) {
-        return !ers::date_from_iso8601(what).has_value();
+        return !ers::try_date(what).has_value();
     }
 }
 
@@ -33,8 +33,8 @@ ERS_TEST_CASE("date: values", "[core]") {
     CHECK(parsed("1970-01-01") == ers::date_t{});
     CHECK(parsed("2000-02-29") == ers::date_t(2000y / 2 / 29));
 
-    CHECK(ers::date_to_iso8601(ers::date_t{}) == "1970-01-01");
-    CHECK(ers::date_to_iso8601(ers::date_t(2030y / 1 / 10)) == "2030-01-10");
+    CHECK(ers::to_iso8601(ers::date_t{}) == "1970-01-01");
+    CHECK(ers::to_iso8601(ers::date_t(2030y / 1 / 10)) == "2030-01-10");
 }
 
 ERS_TEST_CASE("date: round trip", "[core]") {
@@ -51,7 +51,7 @@ ERS_TEST_CASE("date: round trip", "[core]") {
         "4713-11-24 BC",
     }) {
         CAPTURE(text);
-        CHECK(ers::date_to_iso8601(parsed(text)) == text);
+        CHECK(ers::to_iso8601(parsed(text)) == text);
     }
 }
 
@@ -72,8 +72,8 @@ ERS_TEST_CASE("date: BC", "[core]") {
 }
 
 ERS_TEST_CASE("date: leap years", "[core]") {
-    CHECK(ers::date_from_iso8601("2024-02-29").has_value());
-    CHECK(ers::date_from_iso8601("2000-02-29").has_value());
+    CHECK(ers::try_date("2024-02-29").has_value());
+    CHECK(ers::try_date("2000-02-29").has_value());
 
     CHECK(refused("2023-02-29"));
     CHECK(refused("1900-02-29"));
@@ -113,5 +113,5 @@ ERS_TEST_CASE("date: arithmetic", "[core]") {
     CHECK(parsed("2023-02-28") + std::chrono::days{1} == parsed("2023-03-01"));
     CHECK(parsed("2030-01-10") < parsed("2030-01-11"));
 
-    CHECK(ers::date_to_iso8601(parsed("2026-12-31") + std::chrono::days{1}) == "2027-01-01");
+    CHECK(ers::to_iso8601(parsed("2026-12-31") + std::chrono::days{1}) == "2027-01-01");
 }

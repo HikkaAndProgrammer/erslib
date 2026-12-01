@@ -6,7 +6,7 @@
 #include <sstream>
 
 
-ers::Result<ers::timestamp_t> ers::impl::timestamp_from_local(
+ers::Result<ers::timestamp_t> ers::impl::try_timestamp(
     std::string_view text,
     const std::chrono::time_zone& zone,
     std::string_view fmt
@@ -22,7 +22,7 @@ ers::Result<ers::timestamp_t> ers::impl::timestamp_from_local(
     return timestamp_t(zone.to_sys(local, std::chrono::choose::earliest));
 }
 
-std::string ers::impl::timestamp_to_local(
+std::string ers::impl::to_local(
     timestamp_t what,
     const std::chrono::time_zone& zone,
     std::string_view fmt

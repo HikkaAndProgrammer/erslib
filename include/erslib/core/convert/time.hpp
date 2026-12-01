@@ -34,13 +34,13 @@ namespace ers::impl {
     maybe<timestamp_t> maybe_timestamp(std::string_view sv, std::string_view fmt);
 
 
-    ERSLIB_EXPORT Result<timestamp_t> timestamp_from_local(
+    ERSLIB_EXPORT Result<timestamp_t> try_timestamp(
         std::string_view text,
         const std::chrono::time_zone& zone,
         std::string_view fmt = default_timestamp_fmt
     );
 
-    ERSLIB_EXPORT std::string timestamp_to_local(
+    ERSLIB_EXPORT std::string to_local(
         timestamp_t what,
         const std::chrono::time_zone& zone,
         std::string_view fmt = default_timestamp_fmt
@@ -55,8 +55,8 @@ namespace ers {
     using impl::try_timestamp;
     using impl::maybe_timestamp;
 
-    using impl::timestamp_from_local;
-    using impl::timestamp_to_local;
+    using impl::try_timestamp;
+    using impl::to_local;
 }
 
 
