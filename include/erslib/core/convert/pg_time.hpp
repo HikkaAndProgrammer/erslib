@@ -26,13 +26,21 @@
 namespace ers::impl {
     ERSLIB_EXPORT timestamp_t floor_to_pg_precision(timestamp_t what);
     ERSLIB_EXPORT timestamp_t pg_now();
+}
 
-
+namespace ers::impl {
     ERSLIB_EXPORT std::string to_iso8601(timestamp_t what);
     ERSLIB_EXPORT std::string to_iso8601(date_t what);
+}
 
+namespace ers::impl {
+    ERSLIB_EXPORT timestamp_t to_timestamp(std::string_view text, bool require_offset = true);
     ERSLIB_EXPORT Result<timestamp_t> try_timestamp(std::string_view text, bool require_offset = true);
+    ERSLIB_EXPORT maybe<timestamp_t> maybe_timestamp(std::string_view text, bool require_offset = true);
+
+    ERSLIB_EXPORT date_t to_date(std::string_view text);
     ERSLIB_EXPORT Result<date_t> try_date(std::string_view text);
+    ERSLIB_EXPORT maybe<date_t> maybe_date(std::string_view text);
 }
 
 
@@ -42,8 +50,15 @@ namespace ers {
     using impl::floor_to_pg_precision;
     using impl::pg_now;
 
-    using impl::try_timestamp;
-    using impl::try_date;
 
     using impl::to_iso8601;
+
+
+    using impl::to_timestamp;
+    using impl::try_timestamp;
+    using impl::maybe_timestamp;
+
+    using impl::to_date;
+    using impl::try_date;
+    using impl::maybe_date;
 }
