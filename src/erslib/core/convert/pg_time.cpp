@@ -283,6 +283,7 @@ namespace {
 ers::timestamp_t ers::impl::to_timestamp(std::string_view text, bool require_offset) {
     return parse_pg_timestamp(text, require_offset, [text](EConvertError code, std::string_view reason) -> timestamp_t {
         throw_parse_error(code, text, reason);
+        std::unreachable();
     });
 }
 
@@ -361,6 +362,7 @@ namespace {
 ers::date_t ers::impl::to_date(std::string_view text) {
     return parse_pg_date(text, [text](EConvertError code, std::string_view reason) -> date_t {
         throw_parse_error(code, text, reason);
+        std::unreachable();
     });
 }
 
