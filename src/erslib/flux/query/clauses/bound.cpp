@@ -1,7 +1,7 @@
 #include "erslib/flux/query/clauses/bound.hpp"
 
 // ers
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 #include <erslib/flux/query/slots/limit.hpp>
 #include <erslib/flux/query/slots/offset.hpp>
 

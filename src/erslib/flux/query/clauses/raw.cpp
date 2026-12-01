@@ -1,7 +1,7 @@
 #include "erslib/flux/query/clauses/raw.hpp"
 
 // ers
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 
 
 flux::impl::RawClause::RawClause(SlotRef slot, std::string sql, std::vector<binder_t> binders) :

@@ -16,7 +16,7 @@
 #include <erslib/core/type/result.hpp>
 #include <erslib/core/util/string.hpp>
 #include <erslib/flux/connection/scope.hpp>
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 #include <erslib/flux/result/row_generator.hpp>
 
 

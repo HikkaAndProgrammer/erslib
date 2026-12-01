@@ -10,7 +10,7 @@
 
 // ers
 #include <erslib/flux.hpp>
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 #include <erslib/flux/query_builder.hpp>
 
 // test

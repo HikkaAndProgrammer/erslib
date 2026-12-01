@@ -4,7 +4,7 @@
 #include <utility>
 
 // ers
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 #include <erslib/flux/query/clauses/assign.hpp>
 #include <erslib/flux/query/clauses/conflict.hpp>
 #include <erslib/flux/query/clauses/identity.hpp>

@@ -13,7 +13,7 @@
 #include <string_view>
 
 // ers
-#include <erslib/contrib/json/error.hpp>
+#include <erslib/contrib/json/error_code.hpp>
 #include <erslib/core/filesystem.hpp>
 #include <erslib/core/type/result.hpp>
 

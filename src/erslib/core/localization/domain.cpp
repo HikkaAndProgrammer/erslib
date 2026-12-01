@@ -8,7 +8,7 @@
 
 // ers
 #include <erslib/core/exception.hpp>
-#include <erslib/core/localization/error.hpp>
+#include <erslib/core/localization/error_code.hpp>
 #include <erslib/core/localization/options.hpp>
 
 

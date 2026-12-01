@@ -9,7 +9,7 @@
 #include <erslib/core/thread_safe/map.hpp>
 #include <erslib/core/type/diagnostic.hpp>
 #include <erslib/core/type/result.hpp>
-#include <erslib/modkit/error.hpp>
+#include <erslib/modkit/error_code.hpp>
 #include <erslib/modkit/fwd.hpp>
 #include <erslib/modkit/resource.hpp>
 

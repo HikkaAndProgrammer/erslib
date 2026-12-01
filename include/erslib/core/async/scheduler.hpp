@@ -19,7 +19,7 @@
 
 // ers
 #include <erslib/core/async/control.hpp>
-#include <erslib/core/async/error.hpp>
+#include <erslib/core/async/error_code.hpp>
 #include <erslib/core/async/job.hpp>
 #include <erslib/core/async/task.hpp>
 #include <erslib/core/type/result.hpp>

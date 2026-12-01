@@ -9,7 +9,7 @@
 #include <boost/asio/use_awaitable.hpp>
 
 // ers
-#include <erslib/core/async/error.hpp>
+#include <erslib/core/async/error_code.hpp>
 
 
 boost::asio::awaitable<void> ers::impl::yield() {

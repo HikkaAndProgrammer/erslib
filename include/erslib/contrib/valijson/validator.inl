@@ -16,7 +16,7 @@
 #include <valijson/validator.hpp>
 
 // ers
-#include <erslib/contrib/json/error.hpp>
+#include <erslib/contrib/json/error_code.hpp>
 #include <erslib/contrib/valijson/adapter.hpp>
 #include <erslib/contrib/valijson/validator.hpp>
 

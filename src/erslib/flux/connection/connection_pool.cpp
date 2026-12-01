@@ -8,7 +8,7 @@
 // ers
 #include <erslib/core/exception.hpp>
 #include <erslib/core/filesystem.hpp>
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 
 
 // Implementation --------------------------------------------------------------

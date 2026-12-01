@@ -12,7 +12,7 @@
 #include <boost/uuid/uuid_io.hpp>
 
 // ers
-#include <erslib/core/convert/error.hpp>
+#include <erslib/core/convert/error_code.hpp>
 
 
 // Implementation --------------------------------------------------------------

@@ -9,7 +9,7 @@
 #include <botan/hex.h>
 
 // ers
-#include <erslib/crypto/error.hpp>
+#include <erslib/crypto/error_code.hpp>
 
 
 // Details ---------------------------------------------------------------------

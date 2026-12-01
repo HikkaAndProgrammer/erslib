@@ -17,7 +17,7 @@
 #include <erslib/core/hashing/rapid.hpp>
 #include <erslib/core/localization/config.hpp>
 #include <erslib/core/localization/domain.hpp>
-#include <erslib/core/localization/error.hpp>
+#include <erslib/core/localization/error_code.hpp>
 #include <erslib/core/localization/key.hpp>
 
 

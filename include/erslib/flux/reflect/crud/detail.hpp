@@ -8,7 +8,7 @@
 #include <vector>
 
 // ers
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 #include <erslib/flux/expr/expr.hpp>
 #include <erslib/flux/query/clause.hpp>
 #include <erslib/flux/query/clauses/where.hpp>

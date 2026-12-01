@@ -5,7 +5,7 @@
 
 // ers
 #include <erslib/core/exception.hpp>
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 #include <erslib/flux/query/render.hpp>
 
 

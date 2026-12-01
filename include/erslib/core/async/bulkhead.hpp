@@ -13,7 +13,7 @@
 #include <utility>
 
 // ers
-#include <erslib/core/async/error.hpp>
+#include <erslib/core/async/error_code.hpp>
 #include <erslib/core/async/job.hpp>
 #include <erslib/core/async/scheduler.hpp>
 

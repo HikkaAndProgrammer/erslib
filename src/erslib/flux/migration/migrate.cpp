@@ -9,7 +9,7 @@
 
 // ers
 #include <erslib/flux/connection/try_scope.hpp>
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 #include <erslib/flux/migration/migrator.hpp>
 #include <erslib/flux/migration/source.hpp>
 

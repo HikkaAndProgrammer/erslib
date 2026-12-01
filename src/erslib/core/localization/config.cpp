@@ -5,7 +5,7 @@
 #include <utility>
 
 // ers
-#include <erslib/core/localization/error.hpp>
+#include <erslib/core/localization/error_code.hpp>
 
 
 // locale_config_t

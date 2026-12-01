@@ -1,7 +1,7 @@
 #include "erslib/core/localization/key.hpp"
 
 // ers
-#include <erslib/core/localization/error.hpp>
+#include <erslib/core/localization/error_code.hpp>
 
 
 ers::Result<std::string> ers::impl::make_localization_key(const fs::path& relative) {

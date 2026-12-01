@@ -11,7 +11,7 @@
 #include <vector>
 
 // ers
-#include <erslib/contrib/json/error.hpp>
+#include <erslib/contrib/json/error_code.hpp>
 #include <erslib/contrib/json/impl.hpp>
 #include <erslib/contrib/json/traits.hpp>
 #include <erslib/core/concept/json.hpp>

@@ -13,7 +13,7 @@
 #include <erslib/core/filesystem.hpp>
 #include <erslib/core/util/file.hpp>
 #include <erslib/core/util/string.hpp>
-#include <erslib/modkit/error.hpp>
+#include <erslib/modkit/error_code.hpp>
 
 
 using std::string_literals::operator ""s;

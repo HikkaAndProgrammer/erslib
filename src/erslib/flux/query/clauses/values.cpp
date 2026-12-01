@@ -1,7 +1,7 @@
 #include "erslib/flux/query/clauses/values.hpp"
 
 // ers
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 #include <erslib/flux/query/slots/values.hpp>
 
 

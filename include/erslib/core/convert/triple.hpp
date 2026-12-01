@@ -7,7 +7,7 @@
 #include <utility>
 
 // ers
-#include <erslib/core/convert/error.hpp>
+#include <erslib/core/convert/error_code.hpp>
 #include <erslib/core/type/diagnostic.hpp>
 #include <erslib/core/type/maybe.hpp>
 #include <erslib/core/type/result.hpp>

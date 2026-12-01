@@ -6,7 +6,7 @@
 #include <system_error>
 
 // ers
-#include <erslib/core/convert/error.hpp>
+#include <erslib/core/convert/error_code.hpp>
 
 
 ers::Result<ers::impl::version_t> ers::impl::version_t::parse(std::string_view source) {

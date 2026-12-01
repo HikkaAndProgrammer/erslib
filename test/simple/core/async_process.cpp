@@ -17,7 +17,7 @@
 // ers
 #include <erslib/core/filesystem.hpp>
 #include <erslib/core/algorithm/args.hpp>
-#include <erslib/core/async/error.hpp>
+#include <erslib/core/async/error_code.hpp>
 #include <erslib/core/async/process.hpp>
 #include <erslib/core/async/scheduler.hpp>
 

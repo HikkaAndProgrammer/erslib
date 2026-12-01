@@ -16,7 +16,7 @@
 #include "erslib/core/async/scheduler.hpp"
 
 // ers
-#include <erslib/core/async/error.hpp>
+#include <erslib/core/async/error_code.hpp>
 
 
 // Details ---------------------------------------------------------------------

@@ -5,7 +5,7 @@
 #include <utility>
 
 // ers
-#include <erslib/core/algorithm/error.hpp>
+#include <erslib/core/algorithm/error_code.hpp>
 #include <erslib/core/stdlib/ctype.hpp>
 
 

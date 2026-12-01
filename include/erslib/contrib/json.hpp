@@ -6,7 +6,7 @@
 #include <erslib/contrib/json/impl.hpp>
 
 #include <erslib/contrib/json/concept.hpp>
-#include <erslib/contrib/json/error.hpp>
+#include <erslib/contrib/json/error_code.hpp>
 #include <erslib/contrib/json/schema.hpp>
 #include <erslib/contrib/json/traits.hpp>
 

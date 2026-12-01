@@ -8,7 +8,7 @@
 #include <utility>
 
 // ers
-#include <erslib/contrib/json/error.hpp>
+#include <erslib/contrib/json/error_code.hpp>
 #include <erslib/core/type/diagnostic.hpp>
 #include <erslib/core/type/maybe.hpp>
 #include <erslib/core/type/result.hpp>

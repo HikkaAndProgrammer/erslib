@@ -9,7 +9,7 @@
 #include <erslib/core/convert/number.hpp>
 #include <erslib/core/hashing/fnv.hpp>
 #include <erslib/core/util/string.hpp>
-#include <erslib/flux/error.hpp>
+#include <erslib/flux/error_code.hpp>
 #include <erslib/flux/migration/canonical.hpp>
 
 
