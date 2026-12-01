@@ -13,11 +13,12 @@
 
 
 namespace ers::impl {
-    template<HasFromChars T, std::invocable<std::errc> OnError>
-    std::invoke_result_t<OnError, std::errc> parse_number(std::string_view text, int base, OnError&& on_error) {
+    template<typename T, typename OnError, typename... Args>
+        requires HasFromCharsWith<T, Args...> && std::invocable<OnError, std::errc>
+    std::invoke_result_t<OnError, std::errc> parse_number(std::string_view text, OnError&& on_error, Args... args) {
         T out;
 
-        if (auto r = std::from_chars(text.begin(), text.end(), out, base); !r)
+        if (auto r = std::from_chars(text.data(), text.data() + text.size(), out, args...); !r)
             return std::invoke(std::forward<OnError>(on_error), r.ec);
 
         return out;
@@ -39,9 +40,10 @@ namespace ers::impl {
 
 
 namespace ers::impl {
-    template<HasFromChars T>
-    T number_from_string(std::string_view text, int base) {
-        return parse_number<T>(text, base, [text](std::errc ec) -> T {
+    template<typename T, typename... Args>
+        requires HasFromCharsWith<T, Args...>
+    T number_from_string(std::string_view text, Args... args) {
+        return parse_number<T>(text, [text](std::errc ec) -> T {
             std::string message = describe_number_error<T>(text, ec);
 
             switch (ec) {
@@ -51,20 +53,22 @@ namespace ers::impl {
                 default:
                     throw make_conversion_error(message);
             }
-        });
+        }, args...);
     }
 
-    template<HasFromChars T>
-    Result<T> try_number_from_string(std::string_view text, int base) {
-        return parse_number<T>(text, base, [text](std::errc ec) -> Result<T> {
+    template<typename T, typename... Args>
+        requires HasFromCharsWith<T, Args...>
+    Result<T> try_number_from_string(std::string_view text, Args... args) {
+        return parse_number<T>(text, [text](std::errc ec) -> Result<T> {
             return make_error(std::make_error_code(ec), describe_number_error<T>(text, ec));
-        });
+        }, args...);
     }
 
-    template<HasFromChars T>
-    maybe<T> maybe_number_from_string(std::string_view text, int base) {
-        return parse_number<T>(text, base, [](std::errc) -> maybe<T> {
+    template<typename T, typename... Args>
+        requires HasFromCharsWith<T, Args...>
+    maybe<T> maybe_number_from_string(std::string_view text, Args... args) {
+        return parse_number<T>(text, [](std::errc) -> maybe<T> {
             return none;
-        });
+        }, args...);
     }
 }

@@ -13,22 +13,28 @@
 
 
 namespace ers::impl {
-    template<typename T>
-    concept HasFromChars = requires(const char* first, const char* last, T& v) {
-        { std::from_chars(first, last, v) } -> std::same_as<std::from_chars_result>;
+    template<typename T, typename... Args>
+    concept HasFromCharsWith = requires(const char* first, const char* last, T& v, Args... args) {
+        { std::from_chars(first, last, v, args...) } -> std::same_as<std::from_chars_result>;
     };
+
+    template<typename T>
+    concept HasFromChars = HasFromCharsWith<T>;
 }
 
 
 namespace ers::impl {
-    template<HasFromChars T>
-    T number_from_string(std::string_view text, int base = 10);
+    template<typename T, typename... Args>
+        requires HasFromCharsWith<T, Args...>
+    T number_from_string(std::string_view text, Args... args);
 
-    template<HasFromChars T>
-    Result<T> try_number_from_string(std::string_view text, int base = 10);
+    template<typename T, typename... Args>
+        requires HasFromCharsWith<T, Args...>
+    Result<T> try_number_from_string(std::string_view text, Args... args);
 
-    template<HasFromChars T>
-    maybe<T> maybe_number_from_string(std::string_view text, int base = 10);
+    template<typename T, typename... Args>
+        requires HasFromCharsWith<T, Args...>
+    maybe<T> maybe_number_from_string(std::string_view text, Args... args);
 }
 
 
