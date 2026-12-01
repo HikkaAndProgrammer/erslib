@@ -25,7 +25,7 @@ namespace ers::impl {
     using uuid = boost::uuids::uuid;
 
 
-    ERSLIB_EXPORT std::string uuid_to_string(const uuid& what);
+    ERSLIB_EXPORT std::string to_string(const uuid& what);
 
     ERSLIB_EXPORT uuid to_uuid(std::string_view text);
     ERSLIB_EXPORT Result<uuid> try_uuid(std::string_view text);
@@ -39,7 +39,7 @@ namespace ers {
     using impl::uuid;
 
 
-    using impl::uuid_to_string;
+    using impl::to_string;
 
     using impl::to_uuid;
     using impl::try_uuid;

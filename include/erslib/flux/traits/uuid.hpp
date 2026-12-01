@@ -26,7 +26,7 @@ struct flux::impl::sql_type<ers::uuid> {
 template<>
 struct flux::impl::sql_value<ers::uuid> {
     static std::string to_text(const ers::uuid& what) {
-        return ers::uuid_to_string(what);
+        return ers::to_string(what);
     }
 
     static void bind(pqxx::params& out, const ers::uuid& what) {

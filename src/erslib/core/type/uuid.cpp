@@ -17,7 +17,7 @@
 
 // Implementation --------------------------------------------------------------
 
-std::string ers::impl::uuid_to_string(const uuid& what) {
+std::string ers::impl::to_string(const uuid& what) {
     return boost::uuids::to_string(what);
 }
 
@@ -42,7 +42,7 @@ ers::maybe<boost::uuids::uuid> ers::impl::maybe_uuid(std::string_view text) try 
 // Specializations -------------------------------------------------------------
 
 std::string std::formatter<boost::uuids::uuid>::format(const ers::uuid& v, std::format_context& /*ctx*/) const {
-    return ers::uuid_to_string(v);
+    return ers::to_string(v);
 }
 
 
