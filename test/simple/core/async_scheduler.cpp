@@ -153,7 +153,7 @@ ERS_TEST_CASE("jobs", "[async]") {
     }
 }
 
-ERS_TEST_CASE("stop", "[async]") {
+ERS_TEST_CASE("scheduler stop", "[async]") {
     destroyed = 0;
     started = 0;
 
@@ -183,7 +183,7 @@ ERS_TEST_CASE("late", "[async]") {
     REQUIRE(!scheduler.spawn(answer()).get());
 }
 
-ERS_TEST_CASE("drop", "[async]") {
+ERS_TEST_CASE("scheduler drop", "[async]") {
     ers::AsyncJob<int> job;
 
     {
@@ -298,7 +298,7 @@ ERS_TEST_CASE("free", "[async]") {
     REQUIRE(slow.get().has_value());
 }
 
-ERS_TEST_CASE("cap", "[async]") {
+ERS_TEST_CASE("scheduler cap", "[async]") {
     peak = 0;
     running = 0;
 

@@ -38,7 +38,7 @@ namespace {
 
 // Query builder ---------------------------------------------------------------
 
-ERS_TEST_CASE("select", "[flux]") {
+ERS_TEST_CASE("query select", "[flux]") {
     const auto sql = sql_of(select_from("users")
         | columns("id", "name")
         | where(col("active") == true)
@@ -61,7 +61,7 @@ ERS_TEST_CASE("select all", "[flux]") {
     CHECK(sql_of(select_from("users")) == "SELECT *\nFROM users");
 }
 
-ERS_TEST_CASE("insert", "[flux]") {
+ERS_TEST_CASE("query insert", "[flux]") {
     const auto sql = sql_of(insert_into("images")
         | columns("url", "path")
         | values("a.png"s, "/a.png"s)
@@ -175,7 +175,7 @@ ERS_TEST_CASE("vectors", "[flux]") {
     CHECK(sql_value<std::vector<ers::maybe<std::string>>>::to_text({ "a", ers::none }) == R"({"a",NULL})");
 }
 
-ERS_TEST_CASE("identifiers", "[flux]") {
+ERS_TEST_CASE("query identifiers", "[flux]") {
     CHECK_FALSE((select_from("users") | where(col("id; DROP TABLE users") == 1)).to_sql().has_value());
     CHECK_FALSE((select_from("users") | columns("1")).to_sql().has_value());
     CHECK_FALSE(select_from("users; --").to_sql().has_value());
@@ -193,7 +193,7 @@ ERS_TEST_CASE("foreign clause", "[flux]") {
     CHECK_FALSE((delete_from("t") | order_by("a")).to_sql().has_value());
 }
 
-ERS_TEST_CASE("subqueries", "[flux]") {
+ERS_TEST_CASE("query subqueries", "[flux]") {
     const auto sql = sql_of(select_from("users")
         | columns("id")
         | where(col("active") == true)

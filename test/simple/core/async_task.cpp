@@ -64,7 +64,7 @@ ERS_TEST_CASE("chain", "[async]") {
     REQUIRE(*ers::sync_wait(chain()) == 12);
 }
 
-ERS_TEST_CASE("error", "[async]") {
+ERS_TEST_CASE("task error", "[async]") {
     auto result = ers::sync_wait(fail());
 
     REQUIRE(!result);

@@ -32,7 +32,7 @@ ERS_TEST_CASE("parse", "[core]") {
     CHECK(*r == v);
 }
 
-ERS_TEST_CASE("malformed", "[core]") {
+ERS_TEST_CASE("version malformed", "[core]") {
     CHECK_FALSE(ers::version_t::parse("1.0"));
     CHECK_FALSE(ers::version_t::parse("1"));
     CHECK_FALSE(ers::version_t::parse(""));

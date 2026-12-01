@@ -329,7 +329,7 @@ ERS_TEST_CASE("report", "[async]") {
     REQUIRE(ticker.count >= 3);
 }
 
-ERS_TEST_CASE("halt", "[async]") {
+ERS_TEST_CASE("runtime halt", "[async]") {
     ers::AsyncRuntime runtime({ .threads = 2 });
     auto& sleeper = runtime.add<Sleeper>();
 

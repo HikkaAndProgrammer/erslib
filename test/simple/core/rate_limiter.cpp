@@ -91,7 +91,7 @@ ERS_TEST_CASE("refill", "[core][thread_safe]") {
     CHECK(limiter.try_acquire("key", t0() + interval * static_cast<int>(burst)).remaining == burst - 1);
 }
 
-ERS_TEST_CASE("keys", "[core][thread_safe]") {
+ERS_TEST_CASE("limiter keys", "[core][thread_safe]") {
     Limiter limiter(burst, interval, capacity);
 
     exhaust(limiter, "a", t0());

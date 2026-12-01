@@ -165,7 +165,7 @@ ERS_TEST_CASE("large", "[async]") {
     REQUIRE(result->out == input);
 }
 
-ERS_TEST_CASE("early", "[async]") {
+ERS_TEST_CASE("process early", "[async]") {
     std::string input(2 * 1024 * 1024, 'y');
 
     auto result = ers::sync_wait(ers::run_command("true",
@@ -242,7 +242,7 @@ ERS_TEST_CASE("orphan", "[async]") {
 
 // Cancellation ----------------------------------------------------------------
 
-ERS_TEST_CASE("cancel", "[async]") {
+ERS_TEST_CASE("process cancel", "[async]") {
     auto path = scratch("cancel");
     fs::remove(path);
 

@@ -11,7 +11,7 @@
 #include "support/test_case.hpp"
 
 
-ERS_TEST_CASE("path", "[core]") {
+ERS_TEST_CASE("string path", "[core]") {
     REQUIRE(ers::util::replace("/home/user", "/", ".") == ".home.user");
 }
 

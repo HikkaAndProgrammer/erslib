@@ -83,7 +83,7 @@ ERS_TEST_CASE("forget", "[core][thread_safe]") {
     CHECK(seeds.acquire("session-a", t0()) != first);
 }
 
-ERS_TEST_CASE("maintain", "[core][thread_safe]") {
+ERS_TEST_CASE("seed maintain", "[core][thread_safe]") {
     ers::thread_safe::ShuffleSeeds seeds(lifetime);
 
     seeds.acquire("old", t0());
@@ -106,7 +106,7 @@ ERS_TEST_CASE("master seed", "[core][thread_safe]") {
     CHECK(other.acquire("a", t0()) != one.acquire("a", t0()));
 }
 
-ERS_TEST_CASE("concurrent", "[core][thread_safe][concurrency][slow]") {
+ERS_TEST_CASE("seed concurrent", "[core][thread_safe][concurrency][slow]") {
     ers::thread_safe::ShuffleSeeds seeds(lifetime);
 
     constexpr size_t workers = 8;
