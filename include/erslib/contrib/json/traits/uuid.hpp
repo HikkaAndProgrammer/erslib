@@ -10,7 +10,7 @@
 
 template<>
 struct utl::impl::json_text<ers::uuid> :
-    ers::parse_triple<ers::uuid, &ers::try_uuid_from_string, &ers::maybe_uuid_from_string> {
+    ers::parse_triple<ers::uuid, &ers::try_uuid, &ers::maybe_uuid> {
     static std::string to_text(const ers::uuid& what) {
         return ers::uuid_to_string(what);
     }

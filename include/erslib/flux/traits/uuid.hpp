@@ -35,7 +35,7 @@ struct flux::impl::sql_value<ers::uuid> {
 
     static ers::uuid read(const auto& field) {
         const auto text = field.template as<std::string_view>();
-        return ers::try_uuid_from_string(text).template or_throw<ers::parse_error>();
+        return ers::try_uuid(text).template or_throw<ers::parse_error>();
     }
 };
 

@@ -36,7 +36,7 @@ namespace ers::impl::web {
         if (!raw)
             return fallback;
 
-        auto parsed = maybe_number_from_string<T>(raw);
+        auto parsed = maybe_number<T>(raw);
 
         return parsed ? std::clamp(*parsed, min, max) : fallback;
     }

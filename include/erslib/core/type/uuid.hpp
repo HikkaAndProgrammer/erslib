@@ -27,9 +27,9 @@ namespace ers::impl {
 
     ERSLIB_EXPORT std::string uuid_to_string(const uuid& what);
 
-    ERSLIB_EXPORT uuid uuid_from_string(std::string_view text);
-    ERSLIB_EXPORT Result<uuid> try_uuid_from_string(std::string_view text);
-    ERSLIB_EXPORT maybe<uuid> maybe_uuid_from_string(std::string_view text);
+    ERSLIB_EXPORT uuid to_uuid(std::string_view text);
+    ERSLIB_EXPORT Result<uuid> try_uuid(std::string_view text);
+    ERSLIB_EXPORT maybe<uuid> maybe_uuid(std::string_view text);
 }
 
 
@@ -41,9 +41,9 @@ namespace ers {
 
     using impl::uuid_to_string;
 
-    using impl::uuid_from_string;
-    using impl::try_uuid_from_string;
-    using impl::maybe_uuid_from_string;
+    using impl::to_uuid;
+    using impl::try_uuid;
+    using impl::maybe_uuid;
 }
 
 

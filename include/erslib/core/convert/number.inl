@@ -42,7 +42,7 @@ namespace ers::impl {
 namespace ers::impl {
     template<typename T, typename... Args>
         requires HasFromCharsWith<T, Args...>
-    T number_from_string(std::string_view text, Args... args) {
+    T to_number(std::string_view text, Args... args) {
         return parse_number<T>(text, [text](std::errc ec) -> T {
             std::string message = describe_number_error<T>(text, ec);
 
@@ -58,7 +58,7 @@ namespace ers::impl {
 
     template<typename T, typename... Args>
         requires HasFromCharsWith<T, Args...>
-    Result<T> try_number_from_string(std::string_view text, Args... args) {
+    Result<T> try_number(std::string_view text, Args... args) {
         return parse_number<T>(text, [text](std::errc ec) -> Result<T> {
             return make_error(std::make_error_code(ec), describe_number_error<T>(text, ec));
         }, args...);
@@ -66,7 +66,7 @@ namespace ers::impl {
 
     template<typename T, typename... Args>
         requires HasFromCharsWith<T, Args...>
-    maybe<T> maybe_number_from_string(std::string_view text, Args... args) {
+    maybe<T> maybe_number(std::string_view text, Args... args) {
         return parse_number<T>(text, [](std::errc) -> maybe<T> {
             return none;
         }, args...);

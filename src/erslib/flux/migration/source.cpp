@@ -54,7 +54,7 @@ namespace {
             std::smatch parsed;
 
             if (std::regex_match(body, parsed, table_directive)) {
-                auto hash = ERS_TRY(ers::try_number_from_string<u64>(parsed[2].str(), 16)
+                auto hash = ERS_TRY(ers::try_number<u64>(parsed[2].str(), 16)
                     .context("'{}'", out.id));
 
                 out.claims.push_back({
@@ -99,7 +99,7 @@ ers::Result<flux::impl::migration_t> flux::impl::parse_migration(std::string_vie
 
     if (std::regex_match(name, match, versioned_name)) {
         out.id = std::format("{}_{}", match[1].str(), match[2].str());
-        out.version = ERS_TRY(ers::try_number_from_string<u32>(match[1].str()));
+        out.version = ERS_TRY(ers::try_number<u32>(match[1].str()));
         out.on = apply_on(match[3].str());
     } else if (std::regex_match(name, match, repeatable_name)) {
         out.id = match[1].str();

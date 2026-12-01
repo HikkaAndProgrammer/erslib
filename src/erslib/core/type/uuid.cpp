@@ -22,18 +22,18 @@ std::string ers::impl::uuid_to_string(const uuid& what) {
 }
 
 
-boost::uuids::uuid ers::impl::uuid_from_string(std::string_view text) {
+boost::uuids::uuid ers::impl::to_uuid(std::string_view text) {
     return boost::uuids::string_generator {}(text.begin(), text.end());
 }
 
-ers::Result<boost::uuids::uuid> ers::impl::try_uuid_from_string(std::string_view text) try {
-    return uuid_from_string(text);
+ers::Result<boost::uuids::uuid> ers::impl::try_uuid(std::string_view text) try {
+    return to_uuid(text);
 } catch (const std::exception& e) {
     return make_error(EConvertError::ParseFailed, e.what());
 }
 
-ers::maybe<boost::uuids::uuid> ers::impl::maybe_uuid_from_string(std::string_view text) try {
-    return uuid_from_string(text);
+ers::maybe<boost::uuids::uuid> ers::impl::maybe_uuid(std::string_view text) try {
+    return to_uuid(text);
 } catch (...) {
     return none;
 }

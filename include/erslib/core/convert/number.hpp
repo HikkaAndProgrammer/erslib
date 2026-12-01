@@ -26,24 +26,24 @@ namespace ers::impl {
 namespace ers::impl {
     template<typename T, typename... Args>
         requires HasFromCharsWith<T, Args...>
-    T number_from_string(std::string_view text, Args... args);
+    T to_number(std::string_view text, Args... args);
 
     template<typename T, typename... Args>
         requires HasFromCharsWith<T, Args...>
-    Result<T> try_number_from_string(std::string_view text, Args... args);
+    Result<T> try_number(std::string_view text, Args... args);
 
     template<typename T, typename... Args>
         requires HasFromCharsWith<T, Args...>
-    maybe<T> maybe_number_from_string(std::string_view text, Args... args);
+    maybe<T> maybe_number(std::string_view text, Args... args);
 }
 
 
 // Exports ---------------------------------------------------------------------
 
 namespace ers {
-    using impl::number_from_string;
-    using impl::try_number_from_string;
-    using impl::maybe_number_from_string;
+    using impl::to_number;
+    using impl::try_number;
+    using impl::maybe_number;
 }
 
 

@@ -25,13 +25,13 @@ namespace ers::impl {
 
 namespace ers::impl {
     template<typename Clock>
-    timestamp_t timestamp_from_string(std::string_view sv, std::string_view fmt);
+    timestamp_t to_timestamp(std::string_view sv, std::string_view fmt);
 
     template<typename Clock>
-    Result<timestamp_t> try_timestamp_from_string(std::string_view sv, std::string_view fmt);
+    Result<timestamp_t> try_timestamp(std::string_view sv, std::string_view fmt);
 
     template<typename Clock>
-    maybe<timestamp_t> maybe_timestamp_from_string(std::string_view sv, std::string_view fmt);
+    maybe<timestamp_t> maybe_timestamp(std::string_view sv, std::string_view fmt);
 
 
     ERSLIB_EXPORT Result<timestamp_t> timestamp_from_local(
@@ -51,9 +51,9 @@ namespace ers::impl {
 // Exports ---------------------------------------------------------------------
 
 namespace ers {
-    using impl::timestamp_from_string;
-    using impl::try_timestamp_from_string;
-    using impl::maybe_timestamp_from_string;
+    using impl::to_timestamp;
+    using impl::try_timestamp;
+    using impl::maybe_timestamp;
 
     using impl::timestamp_from_local;
     using impl::timestamp_to_local;
