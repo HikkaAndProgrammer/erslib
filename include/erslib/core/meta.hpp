@@ -4,6 +4,7 @@
 // Includes --------------------------------------------------------------------
 
 #include <erslib/core/meta/enum.hpp>
+#include <erslib/core/meta/members.hpp>
 #include <erslib/core/meta/type_hash.hpp>
 #include <erslib/core/meta/type_literal.hpp>
 #include <erslib/core/meta/type_name.hpp>
@@ -18,6 +19,15 @@ namespace ers::meta {
 
     using impl::meta::has_template_attribute;
     using impl::meta::get_template_attribute_arg;
+}
+
+namespace ers::meta {
+    using impl::meta::members_of;
+    using impl::meta::members_v;
+
+    using impl::meta::member_type_t;
+    using impl::meta::name_v;
+    using impl::meta::type_label_v;
 }
 
 namespace ers::meta {
