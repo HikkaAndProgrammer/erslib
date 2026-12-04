@@ -113,8 +113,6 @@ target_sources(erslib_core
 	PRIVATE
 		"include/erslib/export.hpp"
 
-		"src/erslib/core/assert.cpp"
-
 		"src/erslib/core/algorithm/args.cpp"
 		"src/erslib/core/algorithm/split/regular.cpp"
 		"src/erslib/core/algorithm/split/smart.cpp"
@@ -374,6 +372,7 @@ if(ERSLIB_BUILD_LOGGING)
 
 	target_sources(erslib_logging
 		PRIVATE
+			"src/erslib/logging/assert.cpp"
 			"src/erslib/logging/diagnostic.cpp"
 			"src/erslib/logging/factory.cpp"
 	)
@@ -501,6 +500,10 @@ if(ERSLIB_BUILD_EASY_ECS)
 		message(FATAL_ERROR "ERSLIB_BUILD_EASY_ECS requires ERSLIB_BUILD_MODKIT")
 	endif()
 
+	if(NOT ERSLIB_BUILD_LOGGING)
+		message(FATAL_ERROR "ERSLIB_BUILD_EASY_ECS requires ERSLIB_BUILD_LOGGING")
+	endif()
+
 	erslib_add_library(erslib_easy_ecs easy_ecs)
 
 	target_sources(erslib_easy_ecs
@@ -513,6 +516,7 @@ if(ERSLIB_BUILD_EASY_ECS)
 	target_link_libraries(erslib_easy_ecs
 		PUBLIC
 			erslib_modkit
+			erslib_logging
 	)
 
 	erslib_required_package(erslib_easy_ecs frozen frozen::frozen _HAS_FROZEN)

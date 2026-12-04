@@ -1,11 +1,10 @@
 #pragma once
 
 // std
-#include <string>
 #include <utility>
 
 // ers
-#include <erslib/core/hashing/rapid.hpp>
+#include <erslib/core/fwd.hpp>
 #include <erslib/core/thread_safe/map.hpp>
 #include <erslib/core/type/diagnostic.hpp>
 #include <erslib/core/type/result.hpp>
@@ -16,12 +15,7 @@
 
 namespace ers::impl::modkit {
     class ResourceManager {
-        using underlying_container_type = HashMap<
-            std::string, Object,
-            string_hash_adaptor<RapidHash>,
-            equal_adaptor<std::string>
-        >;
-
+        using underlying_container_type = StringMap<Object>;
         using container_type = thread_safe::Map<underlying_container_type>;
 
 
@@ -37,10 +31,8 @@ namespace ers::impl::modkit {
 
         // Observers
 
-        [[nodiscard]]
         bool empty() const { return m_data.empty(); }
 
-        [[nodiscard]]
         size_t size() const { return m_data.size(); }
 
 

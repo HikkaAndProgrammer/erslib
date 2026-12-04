@@ -167,9 +167,9 @@ struct ers::THashBase<T, Policy> {
 
 
 template<typename T, typename Policy>
-    requires (std::is_enum_v<T> || std::is_scoped_enum_v<T>)
+    requires std::is_enum_v<T>
 struct ers::THashBase<T, Policy> {
-    constexpr size_t operator()(T what, size_t seed) const noexcept {
+    constexpr size_t operator()(T what, size_t seed = 0) const noexcept {
         return ers::THashBase<std::underlying_type_t<T>, Policy> {}(std::to_underlying(what), seed);
     }
 };

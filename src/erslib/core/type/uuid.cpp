@@ -39,11 +39,4 @@ ers::maybe<boost::uuids::uuid> ers::impl::maybe_uuid(std::string_view text) try 
 }
 
 
-// Specializations -------------------------------------------------------------
-
-std::string std::formatter<boost::uuids::uuid>::format(const ers::uuid& v, std::format_context& /*ctx*/) const {
-    return ers::to_string(v);
-}
-
-
 #endif

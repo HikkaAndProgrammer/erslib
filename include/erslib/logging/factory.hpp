@@ -4,8 +4,8 @@
 #include <string>
 
 // quill
-#include <quill/Logger.h>
 #include <quill/core/LogLevel.h>
+#include <quill/Logger.h>
 
 // ers
 #include <erslib/core/filesystem.hpp>
@@ -29,9 +29,11 @@ namespace ers::impl::logging {
 
 
     ERSLIB_EXPORT quill::Logger* make_logger(const logger_options_t& options = {});
+    ERSLIB_EXPORT void set_assert_logger(quill::Logger* logger) noexcept;
 }
 
 namespace ers::logging {
     using impl::logging::logger_options_t;
     using impl::logging::make_logger;
+    using impl::logging::set_assert_logger;
 }

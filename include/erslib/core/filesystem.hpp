@@ -30,5 +30,7 @@ namespace ers {
 
     namespace util {
         using impl::util::read_file;
+        using impl::util::try_read_file;
+        using impl::util::maybe_read_file;
     }
 }

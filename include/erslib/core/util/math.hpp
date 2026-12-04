@@ -1,6 +1,7 @@
 #pragma once
 
 // std
+#include <algorithm>
 #include <cmath>
 #include <concepts>
 #include <limits>
@@ -8,8 +9,16 @@
 
 namespace ers::impl::util {
     template<std::floating_point T>
-    bool equals(T lhs, T rhs) {
-        return std::fabs(lhs - rhs) < std::numeric_limits<T>::epsilon();
+    constexpr bool equals(
+        T lhs, T rhs,
+        T relative = std::numeric_limits<T>::epsilon() * 4,
+        T absolute = std::numeric_limits<T>::min()
+    ) {
+        if (lhs == rhs)
+            return true;
+
+        const T diff = std::fabs(lhs - rhs);
+        return diff <= absolute || diff <= relative * std::max(std::fabs(lhs), std::fabs(rhs));
     }
 
 

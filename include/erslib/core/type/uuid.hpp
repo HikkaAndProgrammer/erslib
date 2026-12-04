@@ -73,13 +73,10 @@ struct ers::THashBase<ers::uuid, Policy> {
 // Formatter
 
 template<>
-struct std::formatter<ers::uuid> {
-    // {:[open][close]}
-    constexpr auto parse(std::format_parse_context& ctx) {
-        return ctx.begin();
+struct std::formatter<ers::uuid> : std::formatter<std::string_view> {
+    auto format(const ers::uuid& v, std::format_context& ctx) const {
+        return std::formatter<std::string_view>::format(ers::to_string(v), ctx);
     }
-
-    ERSLIB_EXPORT std::string format(const ers::uuid& v, std::format_context& ctx) const;
 };
 
 

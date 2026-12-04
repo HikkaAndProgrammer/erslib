@@ -9,6 +9,7 @@
 // boost
 #include <boost/container/flat_map.hpp>
 #include <boost/container/flat_set.hpp>
+#include <boost/container/map.hpp>
 #include <boost/unordered/unordered_flat_map.hpp>
 #include <boost/unordered/unordered_flat_set.hpp>
 
@@ -42,6 +43,12 @@ namespace ers::impl {
         typename Compare = std::less<K>,
         typename AllocatorOrContainer = std::allocator<std::pair<K, V>>>
     using OrderedMap = boost::container::flat_map<K, V, Compare, AllocatorOrContainer>;
+
+    template<
+        typename K,
+        typename V,
+        typename Compare = std::less<>>
+    using OrderedNodeMap = boost::container::map<K, V, Compare>;
 }
 
 
@@ -101,6 +108,7 @@ namespace ers {
     using impl::OrderedSet;
     using impl::OrderedSetByMember;
     using impl::OrderedMap;
+    using impl::OrderedNodeMap;
 
     using impl::HashSet;
     using impl::HashSetByMember;

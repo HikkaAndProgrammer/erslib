@@ -28,22 +28,24 @@ quill::Logger* ers::impl::logging::make_logger(const logger_options_t& options) 
 
     std::vector<std::shared_ptr<quill::Sink>> sinks;
 
-    sinks.push_back(quill::Frontend::create_or_get_sink<quill::RotatingFileSink>(
-        options.file.string(),
-        [&options] {
-            quill::RotatingFileSinkConfig cfg;
+    if (!options.file.empty()) {
+        sinks.push_back(quill::Frontend::create_or_get_sink<quill::RotatingFileSink>(
+            options.file.string(),
+            [&options] {
+                quill::RotatingFileSinkConfig cfg;
 
-            cfg.set_open_mode('w');
-            cfg.set_filename_append_option(quill::FilenameAppendOption::StartDateTime);
-            cfg.set_overwrite_rolled_files(true);
-            cfg.set_remove_old_files(false);
+                cfg.set_open_mode('w');
+                cfg.set_filename_append_option(quill::FilenameAppendOption::StartDateTime);
+                cfg.set_overwrite_rolled_files(true);
+                cfg.set_remove_old_files(false);
 
-            cfg.set_rotation_max_file_size(options.max_file_mib * 1024 * 1024);
-            cfg.set_max_backup_files(options.max_files);
+                cfg.set_rotation_max_file_size(options.max_file_mib * 1024 * 1024);
+                cfg.set_max_backup_files(options.max_files);
 
-            return cfg;
-        }()
-    ));
+                return cfg;
+            }()
+        ));
+    }
 
     if (options.mirror_to_console)
         sinks.push_back(quill::Frontend::create_or_get_sink<quill::ConsoleSink>(options.name + "_console"));

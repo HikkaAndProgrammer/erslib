@@ -44,7 +44,6 @@ fs::path test::TempTree::path(const fs::path& relative) const {
 std::string test::TempTree::read(const fs::path& relative) const {
     const auto target = path(relative);
 
-    // 'read_file' gives an empty string for a file it can't open
     if (!fs::is_regular_file(target)) {
         throw ers::make_path_error("TempTree: '{}' is not a file",
             relative.generic_string());
