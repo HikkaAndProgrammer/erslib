@@ -94,8 +94,8 @@ namespace utl::impl {
         using extension_type = json_detail::no_extension;
 
         using string_type = std::string;
-        using integral_type = i64;
-        using floating_type = f64;
+        using integral_type = ers::i64;
+        using floating_type = ers::f64;
     };
 
 
@@ -133,12 +133,12 @@ namespace utl::impl {
 // Details ---------------------------------------------------------------------
 
 namespace utl::impl {
-    enum class EFormat : u8 {
+    enum class EFormat : ers::u8 {
         Pretty,
         Minimized,
     };
 
-    enum class ENodeType : u8 {
+    enum class ENodeType : ers::u8 {
         None = 0,
         Object = 1,
         Array = 2,
@@ -168,7 +168,7 @@ namespace utl::impl {
 // Conversion ------------------------------------------------------------------
 
 namespace utl::impl::json_detail {
-    enum class ESourceKind : u8 {
+    enum class ESourceKind : ers::u8 {
         None,
         Node,
         OtherNode,
@@ -606,7 +606,7 @@ namespace utl::impl {
         [[nodiscard]]
         std::string to_string(EFormat format = EFormat::Pretty) const;
         
-        void to_file(const fs::path& path, EFormat format = EFormat::Pretty) const;
+        void to_file(const ers::fs::path& path, EFormat format = EFormat::Pretty) const;
 
 
     private:

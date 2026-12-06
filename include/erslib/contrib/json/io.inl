@@ -420,12 +420,12 @@ namespace utl::impl::json_detail {
             }
         }
 
-        [[nodiscard]] u16 _parse_hex4() {
+        [[nodiscard]] ers::u16 _parse_hex4() {
             if (_chars.size() - _cursor < 4)
                 _fail("Unexpected end of JSON inside a \\u escape");
 
             auto* first = _chars.data() + _cursor;
-            u16 value {};
+            ers::u16 value {};
             if (auto r = std::from_chars(first, first + 4, value, 16); !r || r.ptr != first + 4)
                 _fail("Invalid \\u escape '{}'", std::string_view(first, 4));
 
@@ -434,19 +434,19 @@ namespace utl::impl::json_detail {
         }
 
         void _parse_unicode_escape(std::string& out) {
-            u16 high = _parse_hex4();
-            u32 codepoint = high;
+            ers::u16 high = _parse_hex4();
+            ers::u32 codepoint = high;
 
             if (high >= 0xD800 && high <= 0xDBFF) {
                 if (_chars.substr(_cursor, 2) != "\\u")
                     _fail("High surrogate \\u{:04X} isn't followed by a low surrogate", high);
                 _cursor += 2;
 
-                u16 low = _parse_hex4();
+                ers::u16 low = _parse_hex4();
                 if (low < 0xDC00 || low > 0xDFFF)
                     _fail("\\u{:04X} isn't a low surrogate", low);
 
-                codepoint = 0x10000 + ((static_cast<u32>(high) - 0xD800) << 10) + (static_cast<u32>(low) - 0xDC00);
+                codepoint = 0x10000 + ((static_cast<ers::u32>(high) - 0xD800) << 10) + (static_cast<ers::u32>(low) - 0xDC00);
             } else if (high >= 0xDC00 && high <= 0xDFFF) {
                 _fail("Lone low surrogate \\u{:04X}", high);
             }

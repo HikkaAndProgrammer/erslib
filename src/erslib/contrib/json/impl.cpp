@@ -10,7 +10,7 @@
 
 // Helpers ---------------------------------------------------------------------
 
-void utl::impl::json_detail::append_utf8(std::string& out, u32 codepoint) {
+void utl::impl::json_detail::append_utf8(std::string& out, ers::u32 codepoint) {
     if (codepoint <= 0x7F) {
         out += static_cast<char>(codepoint);
     } else if (codepoint <= 0x7FF) {
