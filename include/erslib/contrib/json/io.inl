@@ -24,7 +24,7 @@ namespace utl::impl::json_detail {
     constexpr std::size_t default_recursion_limit = 1000;
 
 
-    ERSLIB_EXPORT void append_utf8(std::string& out, u32 codepoint);
+    ERSLIB_EXPORT void append_utf8(std::string& out, ers::u32 codepoint);
     ERSLIB_EXPORT void append_escaped(std::string& out, std::string_view value);
     ERSLIB_EXPORT std::string pretty_error(std::size_t cursor, std::string_view chars);
     ERSLIB_EXPORT std::string read_file(const std::filesystem::path& path);
